@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoCare | Available Services</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .topbar {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 25px;
+            font-weight: 900;
+            color: #101d32;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #087fdb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #526074;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #087fdb;
+        }
+
+        .logout-btn {
+            background: #172033;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #087fdb;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .breadcrumb {
+            color: #929baa;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: #087fdb;
+        }
+
+        .breadcrumb strong {
+            color: #172033;
+        }
+
+        /* HEADING */
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 29px;
+            font-weight: 900;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            color: #8994a4;
+        }
+
+        .service-count {
+            background: #e6f3ff;
+            color: #087fdb;
+            padding: 10px 16px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* HERO BANNER */
+
+        .banner {
+            background:
+                linear-gradient(90deg, rgba(8, 19, 36, 0.96), rgba(8, 19, 36, 0.65)),
+                url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1500&q=85');
+
+            background-size: cover;
+            background-position: center;
+            min-height: 220px;
+            padding: 38px;
+            border-radius: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .banner-content {
+            max-width: 580px;
+        }
+
+        .banner-label {
+            display: inline-block;
+            background: #087fdb;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        .banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: #d0d9e5;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 38px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 8px;
+            padding: 19px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            background: #e6f3ff;
+            color: #087fdb;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature strong {
+            display: block;
+            color: #172033;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .feature small {
+            color: #929baa;
+            font-size: 10px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #172033;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .section-heading p {
+            color: #929baa;
+            font-size: 11px;
+        }
+
+        /* SERVICE GRID */
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 9px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px #17203312;
+            border-color: #c9e3fa;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .service-icon {
+            width: 55px;
+            height: 55px;
+            background: #e6f3ff;
+            color: #087fdb;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .service-tag {
+            background: #eaf8f2;
+            color: #168b63;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #172033;
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .service-card p {
+            color: #8994a4;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 23px;
+            flex-grow: 1;
+        }
+
+        .price-section {
+            border-top: 1px solid #edf0f5;
+            padding-top: 17px;
+            margin-bottom: 17px;
+        }
+
+        .price-label {
+            color: #929baa;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: #087fdb;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .book-btn {
+            display: block;
+            background: #087fdb;
+            color: white;
+            padding: 13px 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .book-btn:hover {
+            background: #086bb8;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 9px;
+            padding: 65px 20px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .icon {
+            font-size: 50px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #172033;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #929baa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* BOTTOM CTA */
+
+        .bottom-cta {
+            background: #172033;
+            border-radius: 9px;
+            padding: 28px 30px;
+            margin-top: 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: white;
+        }
+
+        .bottom-cta h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .bottom-cta p {
+            color: #aeb9c9;
+            font-size: 11px;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            background: #087fdb;
+            color: white;
+            padding: 13px 19px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .dashboard-btn:hover {
+            background: #086bb8;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px 10px;
+            color: #9aa4b2;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+            .service-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 700px) {
+            .topbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                overflow-x: auto;
+                padding: 8px 0;
+            }
+
+            .nav-links a {
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .container {
+                padding: 25px 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .banner {
+                padding: 25px;
+                min-height: 200px;
+            }
+
+            .banner h2 {
+                font-size: 22px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-cta {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="{% url 'customer_dashboard' %}" class="brand">
+            AUTO<span>CARE.</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="{% url 'customer_dashboard' %}">HOME</a>
+
+            <a href="{% url 'vehicle_list' %}">MY VEHICLES</a>
+
+            <a href="{% url 'service_list' %}" class="active">SERVICES</a>
+
+            <a href="{% url 'my_bookings' %}">MY BOOKINGS</a>
+
+            <a href="{% url 'add_vehicle' %}">ADD VEHICLE</a>
+
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">LOGOUT</button>
+        </form>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+            <a href="{% url 'customer_dashboard' %}">Home</a>
+            &nbsp; / &nbsp;
+            <strong>Available Services</strong>
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+                <h1>Available Services</h1>
+                <p>Choose the right care for your vehicle.</p>
+            </div>
+
+            <div class="service-count">
+                🔧 &nbsp; OUR WORKSHOP SERVICES
+            </div>
+
+        </div>
+
+
+        <!-- HERO BANNER -->
+
+        <section class="banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">AUTOCARE WORKSHOP</span>
+
+                <h2>Professional Care for Every Ride.</h2>
+
+                <p>
+                    From regular maintenance to complete vehicle servicing,
+                    explore our available services and book an appointment
+                    with the AutoCare team. Quality care starts here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">🛠️</div>
+
+                <div>
+                    <strong>Professional Service</strong>
+                    <small>Reliable vehicle maintenance.</small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">✓</div>
+
+                <div>
+                    <strong>Quality Care</strong>
+                    <small>Attention to every detail.</small>
+                </div>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">📅</div>
+
+                <div>
+                    <strong>Easy Booking</strong>
+                    <small>Book your service conveniently.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <div class="section-heading">
+
+            <h2>Explore Our Services</h2>
+
+            <p>Quality service. Reliable care.</p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+            {% for service in services %}
+
+            <div class="service-card">
+
+                <div class="card-top">
+
+                    <div class="service-icon">🔧</div>
+
+                    <span class="service-tag">AVAILABLE</span>
+
+                </div>
+
+                <h3>{{ service.service_name }}</h3>
+
+                <p>{{ service.description }}</p>
+
+                <div class="price-section">
+
+                    <div class="price-label">SERVICE PRICE</div>
+
+                    <div class="price">
+                        ₹{{ service.price }}
+                    </div>
+
+                </div>
+
+                <a href="{% url 'create_booking' %}" class="book-btn">
+                    BOOK THIS SERVICE &nbsp; →
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <div class="empty-state">
+
+                <div class="icon">🛠️</div>
+
+                <h3>No Services Available</h3>
+
+                <p>
+                    Our services are currently being updated.
+                    Please check again later.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- BOTTOM CTA -->
+
+        <section class="bottom-cta">
+
+            <div>
+                <h3>Ready to take care of your vehicle?</h3>
+                <p>Visit your dashboard to manage your vehicles and bookings.</p>
+            </div>
+
+            <a href="{% url 'customer_dashboard' %}" class="dashboard-btn">
+                BACK TO DASHBOARD &nbsp; →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 AutoCare. All Rights Reserved.
+
+            <br>
+
+            Professional Vehicle Service Management System.
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

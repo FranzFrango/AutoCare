@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoCare | My Bookings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .topbar {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 25px;
+            font-weight: 900;
+            color: #101d32;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #087fdb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #526074;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #087fdb;
+        }
+
+        .logout-btn {
+            background: #172033;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #087fdb;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .breadcrumb {
+            color: #929baa;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: #087fdb;
+        }
+
+        .breadcrumb strong {
+            color: #172033;
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #8994a4;
+            font-size: 13px;
+        }
+
+        .history-label {
+            background: #e6f3ff;
+            color: #087fdb;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* BANNER */
+
+        .banner {
+            background:
+                linear-gradient(90deg, rgba(8, 19, 36, 0.96), rgba(8, 19, 36, 0.65)),
+                url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85');
+
+            background-size: cover;
+            background-position: center;
+            min-height: 175px;
+            padding: 30px;
+            border-radius: 9px;
+            color: white;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .banner-content {
+            max-width: 600px;
+        }
+
+        .banner-label {
+            display: inline-block;
+            background: #087fdb;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 13px;
+        }
+
+        .banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .banner p {
+            color: #d0d9e5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* BOOKING PANEL */
+
+        .booking-panel {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 9px;
+            padding: 25px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .panel-heading h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            color: #172033;
+        }
+
+        .panel-heading p {
+            color: #929baa;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .booking-label {
+            background: #eaf8f2;
+            color: #168b63;
+            padding: 8px 13px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        thead {
+            background: #f5f7fa;
+        }
+
+        th {
+            padding: 15px 13px;
+            text-align: left;
+            font-size: 10px;
+            color: #65748a;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            font-weight: 800;
+        }
+
+        td {
+            padding: 17px 13px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 12px;
+            color: #526074;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .booking-id {
+            color: #087fdb;
+            font-weight: 800;
+        }
+
+        .vehicle-number {
+            color: #172033;
+            font-weight: 800;
+        }
+
+        .service-name {
+            color: #344257;
+            font-weight: 600;
+        }
+
+        .price {
+            color: #168b63;
+            font-weight: 800;
+        }
+
+        /* STATUS BADGES */
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff3df;
+            color: #c47b16;
+        }
+
+        .status-approved {
+            background: #e6f3ff;
+            color: #087fdb;
+        }
+
+        .status-assigned {
+            background: #f0eaff;
+            color: #7952bd;
+        }
+
+        .status-progress {
+            background: #e1f6ff;
+            color: #087ba5;
+        }
+
+        .status-completed {
+            background: #e3f8ef;
+            color: #168b63;
+        }
+
+        .status-rejected,
+        .status-cancelled {
+            background: #ffe9e9;
+            color: #d13d3d;
+        }
+
+        /* CANCEL BUTTON */
+
+        .cancel-btn {
+            background: #fff0f0;
+            color: #d13d3d;
+            border: 1px solid #ffd1d1;
+            padding: 8px 13px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #d13d3d;
+            color: white;
+        }
+
+        .no-action {
+            color: #a0aaba;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            font-size: 52px;
+            margin-bottom: 17px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #172033;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #8994a4;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #087fdb;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            background: #086bb8;
+        }
+
+        /* BOTTOM ACTIONS */
+
+        .bottom-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 13px 18px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .book-btn {
+            background: #087fdb;
+            color: white;
+        }
+
+        .book-btn:hover {
+            background: #086bb8;
+        }
+
+        .dashboard-btn {
+            background: #e9eef5;
+            color: #34445b;
+        }
+
+        .dashboard-btn:hover {
+            background: #dce4ee;
+            color: #172033;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px 10px;
+            margin-top: 30px;
+            color: #9aa4b2;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+            .topbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                overflow-x: auto;
+                padding: 8px 0;
+            }
+
+            .nav-links a {
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .container {
+                padding: 25px 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .banner {
+                padding: 24px;
+            }
+
+            .banner h2 {
+                font-size: 20px;
+            }
+
+            .booking-panel {
+                padding: 17px;
+            }
+
+            .bottom-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="{% url 'customer_dashboard' %}" class="brand">
+            AUTO<span>CARE.</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="{% url 'customer_dashboard' %}">HOME</a>
+
+            <a href="{% url 'vehicle_list' %}">MY VEHICLES</a>
+
+            <a href="{% url 'service_list' %}">SERVICES</a>
+
+            <a href="{% url 'my_bookings' %}" class="active">MY BOOKINGS</a>
+
+            <a href="{% url 'add_vehicle' %}">ADD VEHICLE</a>
+
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">LOGOUT</button>
+        </form>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+            <a href="{% url 'customer_dashboard' %}">Home</a>
+            &nbsp; / &nbsp;
+            <strong>My Bookings</strong>
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <div>
+                <h1>My Service Bookings</h1>
+
+                <p>
+                    View your service appointments and track your vehicle service progress.
+                </p>
+            </div>
+
+            <div class="history-label">
+                📋 &nbsp; YOUR SERVICE HISTORY
+            </div>
+
+        </div>
+
+
+        <!-- BANNER -->
+
+        <section class="banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">AUTOCARE SERVICE TRACKER</span>
+
+                <h2>Your Vehicle Care, All in One Place.</h2>
+
+                <p>
+                    Keep track of your service appointments, check booking
+                    updates, and stay informed about your vehicle's service progress.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKINGS PANEL -->
+
+        <section class="booking-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Booking Details</h2>
+                    <p>Review your service requests and their current status.</p>
+                </div>
+
+                <span class="booking-label">
+                    BOOKING HISTORY
+                </span>
+
+            </div>
+
+
+            {% if bookings %}
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Vehicle</th>
+                            <th>Service</th>
+                            <th>Appointment</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+
+                            <td class="booking-id">
+                                #{{ booking.id }}
+                            </td>
+
+                            <td class="vehicle-number">
+                                {{ booking.vehicle.registration_number }}
+                            </td>
+
+                            <td class="service-name">
+                                {{ booking.service.service_name }}
+                            </td>
+
+                            <td>
+                                {{ booking.appointment_date|date:"d-m-Y H:i" }}
+                            </td>
+
+                            <td class="price">
+                                ₹{{ booking.service.price }}
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == 'Pending' %}
+                                    <span class="status status-pending">Pending</span>
+
+                                {% elif booking.status == 'Approved' %}
+                                    <span class="status status-approved">Approved</span>
+
+                                {% elif booking.status == 'Assigned' %}
+                                    <span class="status status-assigned">Assigned</span>
+
+                                {% elif booking.status == 'In Progress' %}
+                                    <span class="status status-progress">In Progress</span>
+
+                                {% elif booking.status == 'Completed' %}
+                                    <span class="status status-completed">Completed</span>
+
+                                {% elif booking.status == 'Rejected' %}
+                                    <span class="status status-rejected">Rejected</span>
+
+                                {% elif booking.status == 'Cancelled' %}
+                                    <span class="status status-cancelled">Cancelled</span>
+
+                                {% else %}
+                                    <span class="status status-pending">{{ booking.status }}</span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if booking.status == 'Pending' %}
+
+                                <form method="POST"
+                                      action="{% url 'cancel_booking' booking.id %}"
+                                      onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="cancel-btn">
+                                        CANCEL
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                    <span class="no-action">—</span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">🚘</div>
+
+                <h3>No Bookings Yet</h3>
+
+                <p>
+                    You haven't booked any vehicle services yet.
+                    Book your first service with AutoCare!
+                </p>
+
+                <a href="{% url 'service_list' %}" class="primary-btn">
+                    BOOK YOUR FIRST SERVICE &nbsp; →
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- BOTTOM ACTIONS -->
+
+        <div class="bottom-actions">
+
+            <a href="{% url 'service_list' %}" class="action-btn book-btn">
+                + BOOK ANOTHER SERVICE
+            </a>
+
+            <a href="{% url 'customer_dashboard' %}" class="action-btn dashboard-btn">
+                ← BACK TO DASHBOARD
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 AutoCare. All Rights Reserved.
+
+            <br>
+
+            Professional Vehicle Service Management System.
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

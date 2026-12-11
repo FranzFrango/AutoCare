@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} - AutoCare</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .topbar {
+            min-height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 5%;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 25px;
+            font-weight: 900;
+            color: #101d32;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #087fdb;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #526074;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #087fdb;
+        }
+
+        .logout-btn {
+            background: #172033;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #087fdb;
+        }
+
+        /* MAIN */
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .breadcrumb {
+            color: #929baa;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .breadcrumb a {
+            color: #087fdb;
+        }
+
+        .breadcrumb strong {
+            color: #172033;
+        }
+
+        /* HEADING */
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #172033;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            color: #8994a4;
+        }
+
+        /* BANNER */
+
+        .banner {
+            background:
+                linear-gradient(90deg, rgba(8, 19, 36, 0.96), rgba(8, 19, 36, 0.68)),
+                url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85');
+
+            background-size: cover;
+            background-position: center;
+            min-height: 190px;
+            padding: 32px;
+            border-radius: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .banner-content {
+            max-width: 570px;
+        }
+
+        .banner-label {
+            display: inline-block;
+            background: #087fdb;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            margin-bottom: 14px;
+        }
+
+        .banner h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            color: #d0d9e5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FORM LAYOUT */
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: 1fr 310px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .form-panel,
+        .info-panel {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 10px;
+            padding: 28px;
+        }
+
+        .panel-heading {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .panel-heading h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            color: #172033;
+            margin-bottom: 6px;
+        }
+
+        .panel-heading p {
+            font-size: 11px;
+            color: #929baa;
+        }
+
+        /* DJANGO FORM */
+
+        .form-fields p {
+            margin-bottom: 19px;
+        }
+
+        .form-fields label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #344257;
+            margin-bottom: 8px;
+        }
+
+        .form-fields input,
+        .form-fields select,
+        .form-fields textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce2e9;
+            border-radius: 6px;
+            background: #fbfcfe;
+            color: #172033;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-fields input:focus,
+        .form-fields select:focus,
+        .form-fields textarea:focus {
+            border-color: #087fdb;
+            background: white;
+            box-shadow: 0 0 0 3px #087fdb15;
+        }
+
+        .form-fields input::placeholder {
+            color: #aab3bf;
+        }
+
+        .form-fields .helptext {
+            display: block;
+            color: #929baa;
+            font-size: 10px;
+            margin-top: 6px;
+        }
+
+        .form-fields ul.errorlist {
+            color: #d13d3d;
+            font-size: 11px;
+            list-style: none;
+            margin-bottom: 7px;
+        }
+
+        .form-fields .errorlist li {
+            margin-bottom: 4px;
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            flex: 1;
+            background: #087fdb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #086bb8;
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: #edf1f5;
+            color: #526074;
+            padding: 14px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #dfe6ee;
+        }
+
+        /* SIDE INFORMATION */
+
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            background: #e6f3ff;
+            color: #087fdb;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            margin-bottom: 17px;
+        }
+
+        .info-panel h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            color: #172033;
+            margin-bottom: 10px;
+        }
+
+        .info-panel > p {
+            font-size: 12px;
+            color: #8994a4;
+            line-height: 1.8;
+            margin-bottom: 23px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 11px;
+            margin-bottom: 19px;
+            align-items: flex-start;
+        }
+
+        .info-item span {
+            color: #087fdb;
+            font-size: 17px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 12px;
+            color: #344257;
+            margin-bottom: 4px;
+        }
+
+        .info-item small {
+            font-size: 10px;
+            color: #929baa;
+            line-height: 1.6;
+        }
+
+        .info-note {
+            background: #eaf4ff;
+            padding: 14px;
+            border-radius: 6px;
+            color: #386c9b;
+            font-size: 11px;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px 10px;
+            color: #9aa4b2;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 850px) {
+            .form-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .info-panel {
+                order: 2;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .topbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                overflow-x: auto;
+                padding: 8px 0;
+            }
+
+            .nav-links a {
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .container {
+                padding: 25px 16px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .banner {
+                padding: 24px;
+            }
+
+            .banner h2 {
+                font-size: 21px;
+            }
+
+            .form-panel,
+            .info-panel {
+                padding: 21px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="{% url 'customer_dashboard' %}" class="brand">
+            AUTO<span>CARE.</span>
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="{% url 'customer_dashboard' %}">HOME</a>
+
+            <a href="{% url 'vehicle_list' %}">MY VEHICLES</a>
+
+            <a href="{% url 'service_list' %}">SERVICES</a>
+
+            <a href="{% url 'my_bookings' %}">MY BOOKINGS</a>
+
+            <a href="{% url 'add_vehicle' %}" class="active">ADD VEHICLE</a>
+
+        </nav>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">LOGOUT</button>
+        </form>
+
+    </header>
+
+
+    <main class="container">
+
+        <div class="breadcrumb">
+            <a href="{% url 'customer_dashboard' %}">Home</a>
+            &nbsp; / &nbsp;
+            <a href="{% url 'vehicle_list' %}">My Vehicles</a>
+            &nbsp; / &nbsp;
+            <strong>{{ title }}</strong>
+        </div>
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="page-heading">
+
+            <h1>{{ title }}</h1>
+
+            <p>
+                Add your vehicle details to your AutoCare account.
+            </p>
+
+        </div>
+
+
+        <!-- BANNER -->
+
+        <section class="banner">
+
+            <div class="banner-content">
+
+                <span class="banner-label">AUTOCARE GARAGE</span>
+
+                <h2>Your Vehicle, Our Responsibility.</h2>
+
+                <p>
+                    Register your car or bike and manage its information
+                    easily. Keep your vehicle details organised and
+                    access our maintenance services whenever you need them.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORM AND INFORMATION -->
+
+        <section class="form-layout">
+
+
+            <!-- VEHICLE FORM -->
+
+            <div class="form-panel">
+
+                <div class="panel-heading">
+
+                    <h3>Vehicle Information</h3>
+
+                    <p>Enter the details of your vehicle below.</p>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="form-fields">
+
+                        {{ form.as_p }}
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="save-btn">
+                            SAVE VEHICLE &nbsp; →
+                        </button>
+
+                        <a href="{% url 'vehicle_list' %}" class="cancel-btn">
+                            CANCEL
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- INFORMATION PANEL -->
+
+            <aside class="info-panel">
+
+                <div class="info-icon">🚘</div>
+
+                <h3>Manage Your Garage</h3>
+
+                <p>
+                    Registering your vehicle helps you manage your
+                    vehicle information and book services through AutoCare.
+                </p>
+
+
+                <div class="info-item">
+
+                    <span>✓</span>
+
+                    <div>
+                        <strong>Easy Registration</strong>
+                        <small>Add your car or bike details in a few steps.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>✓</span>
+
+                    <div>
+                        <strong>Vehicle Management</strong>
+                        <small>Update or manage your registered vehicles.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>✓</span>
+
+                    <div>
+                        <strong>Service Booking</strong>
+                        <small>Use your registered vehicle when booking services.</small>
+                    </div>
+
+                </div>
+
+
+                <div class="info-note">
+
+                    <strong>Note:</strong>
+                    Please enter accurate vehicle details,
+                    especially your registration number.
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 AutoCare. All Rights Reserved.
+
+            <br>
+
+            Professional Vehicle Service Management System.
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare | Vehicle Management</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f4f6fa; color: #263449; }
+        .layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 255px; background: #14243b; color: white;
+            padding: 30px 20px; flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 25px; font-weight: 800;
+            padding: 0 12px 35px; border-bottom: 1px solid #34445b;
+        }
+
+        .brand span { color: #21b99a; }
+
+        .menu-title {
+            color: #91a1b7; font-size: 11px; font-weight: 700;
+            letter-spacing: 1.5px; margin: 30px 12px 15px;
+        }
+
+        .nav-link {
+            display: block; padding: 13px 14px; margin-bottom: 8px;
+            text-decoration: none; color: #cbd5e1;
+            border-radius: 8px; font-size: 14px; font-weight: 600;
+        }
+
+        .nav-link:hover, .nav-link.active { background: #243b57; color: white; }
+        .nav-link.active { border-left: 4px solid #21b99a; }
+
+        .sidebar-footer {
+            margin-top: 45px; padding: 18px 12px;
+            border-top: 1px solid #34445b; color: #a9b7c9; font-size: 13px;
+        }
+
+        .main { flex: 1; min-width: 0; padding: 35px; }
+
+        .topbar {
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 30px;
+        }
+
+        h1 { color: #14243b; font-size: 27px; font-weight: 800; margin-bottom: 7px; }
+        .subtitle { color: #7b8798; font-size: 14px; }
+
+        .profile {
+            background: white; padding: 12px 18px; border-radius: 10px;
+            box-shadow: 0 3px 12px #00000008; font-weight: 700; font-size: 14px;
+        }
+
+        .content-card {
+            background: white; padding: 25px; border-radius: 13px;
+            box-shadow: 0 3px 15px #00000008; border: 1px solid #edf0f5;
+        }
+
+        .card-heading {
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+        }
+
+        h2 { color: #14243b; font-size: 19px; font-weight: 800; }
+
+        .count {
+            background: #e1f6f1; color: #168b78; padding: 7px 13px;
+            border-radius: 20px; font-size: 12px; font-weight: 700;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 950px; }
+
+        th {
+            background: #f1f4f8; color: #526176; padding: 15px 12px;
+            text-align: left; font-size: 12px; text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px 12px; border-bottom: 1px solid #edf0f5;
+            font-size: 13px; color: #405067;
+        }
+
+        tbody tr:hover { background: #f8fafc; }
+        .id { color: #2874c8; font-weight: 800; }
+
+        .btn {
+            display: inline-block; border: none; padding: 8px 12px;
+            border-radius: 6px; color: white; font-size: 12px;
+            font-weight: 700; cursor: pointer; text-decoration: none; margin: 2px;
+        }
+
+        .edit { background: #2874c8; }
+        .delete { background: #dc4545; }
+        .empty { text-align: center; padding: 35px; color: #8995a5; }
+
+        .messages {
+            background: #e1f7ed; color: #13764d; padding: 14px;
+            border-radius: 8px; margin-bottom: 18px;
+        }
+
+        form { display: inline; }
+
+        @media(max-width: 700px) {
+            .layout { flex-direction: column; }
+            .sidebar { width: 100%; padding: 20px; }
+            .brand { padding-bottom: 18px; }
+            .menu-title { margin-top: 20px; }
+            .sidebar-footer { margin-top: 15px; }
+            .main { padding: 18px; }
+            h1 { font-size: 22px; }
+            .content-card { padding: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">AUTO<span>CARE</span></div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <a href="{% url 'staff_dashboard' %}" class="nav-link">▦ &nbsp; Dashboard</a>
+        <a href="{% url 'staff_customers' %}" class="nav-link">♙ &nbsp; Manage Customers</a>
+        <a href="{% url 'staff_vehicles' %}" class="nav-link active">🚗 &nbsp; Manage Vehicles</a>
+        <a href="{% url 'staff_mechanics' %}" class="nav-link">⚙ &nbsp; Manage Mechanics</a>
+
+        <div class="sidebar-footer">
+            <strong>AutoCare Management</strong><br><br>
+            Staff Control Panel
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Vehicle Management</h1>
+                <p class="subtitle">View and manage customer vehicle registrations.</p>
+            </div>
+
+            <div class="profile">
+                Staff: {{ request.user.username }}
+            </div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="messages">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="content-card">
+
+            <div class="card-heading">
+                <h2>Registered Vehicles</h2>
+                <span class="count">Vehicle Records</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Owner</th>
+                            <th>Vehicle Type</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>Registration Number</th>
+                            <th>Year</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for vehicle in vehicles %}
+                        <tr>
+                            <td class="id">#{{ vehicle.id }}</td>
+                            <td><strong>{{ vehicle.owner.username }}</strong></td>
+                            <td>{{ vehicle.vehicle_type }}</td>
+                            <td>{{ vehicle.brand }}</td>
+                            <td>{{ vehicle.model }}</td>
+                            <td>{{ vehicle.registration_number }}</td>
+                            <td>{{ vehicle.year }}</td>
+
+                            <td>
+                                <a href="{% url 'staff_edit_vehicle' vehicle.id %}" class="btn edit">Edit</a>
+
+                                <form method="POST" action="{% url 'staff_delete_vehicle' vehicle.id %}"
+                                      onsubmit="return confirm('Are you sure you want to delete this vehicle?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="empty">No vehicles registered.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

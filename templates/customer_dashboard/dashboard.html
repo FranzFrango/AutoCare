@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AutoCare | Customer Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f6f8;
+            color: #172033;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* TOP NAVIGATION */
+
+        .topbar {
+            height: 76px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 1px solid #e9edf2;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            color: #101d32;
+        }
+
+        .brand span {
+            color: #087fdb;
+        }
+
+        .top-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .top-nav a {
+            color: #526074;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .top-nav a:hover {
+            color: #087fdb;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #e1f0ff;
+            color: #087fdb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #172033;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #8b95a5;
+            margin-top: 2px;
+        }
+
+        .logout-btn {
+            background: #172033;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .logout-btn:hover {
+            background: #087fdb;
+        }
+
+        /* PAGE LAYOUT */
+
+        .page-container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px 5%;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #929baa;
+            margin-bottom: 24px;
+        }
+
+        .breadcrumb strong {
+            color: #172033;
+        }
+
+        /* HERO BANNER */
+
+        .hero {
+            min-height: 350px;
+            background:
+                linear-gradient(90deg, rgba(8, 19, 36, 0.96) 0%, rgba(8, 19, 36, 0.82) 48%, rgba(8, 19, 36, 0.18) 100%),
+                url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85');
+
+            background-size: cover;
+            background-position: center;
+            border-radius: 13px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 55px;
+            color: white;
+            position: relative;
+            margin-bottom: 38px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #087fdb;
+            padding: 8px 13px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 39px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #49b8ff;
+        }
+
+        .hero p {
+            color: #d0d9e5;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 470px;
+            margin-bottom: 26px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #087fdb;
+            color: white;
+            padding: 14px 23px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.25s;
+        }
+
+        .hero-btn:hover {
+            background: #ffffff;
+            color: #087fdb;
+            transform: translateY(-2px);
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #172033;
+        }
+
+        .section-header p {
+            font-size: 12px;
+            color: #8994a4;
+            margin-top: 6px;
+        }
+
+        .section-link {
+            font-size: 12px;
+            font-weight: 800;
+            color: #087fdb;
+        }
+
+        /* QUICK ACCESS CARDS */
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .quick-card {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 10px;
+            padding: 24px 21px;
+            min-height: 215px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(20, 40, 70, 0.09);
+            border-color: #c8e3fa;
+        }
+
+        .quick-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 21px;
+        }
+
+        .quick-card h3 {
+            font-size: 15px;
+            font-weight: 800;
+            color: #172033;
+            margin-bottom: 9px;
+        }
+
+        .quick-card p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #8792a2;
+            flex-grow: 1;
+            margin-bottom: 19px;
+        }
+
+        .quick-action {
+            color: #087fdb;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .quick-action span {
+            margin-left: 5px;
+            transition: 0.2s;
+        }
+
+        .quick-card:hover .quick-action span {
+            margin-left: 10px;
+        }
+
+        .blue .quick-icon {
+            background: #e6f3ff;
+        }
+
+        .green .quick-icon {
+            background: #e4f8ef;
+        }
+
+        .orange .quick-icon {
+            background: #fff2df;
+        }
+
+        .purple .quick-icon {
+            background: #f0eaff;
+        }
+
+        /* FEATURE STRIP */
+
+        .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #e9edf2;
+            border-radius: 9px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            background: #eaf4ff;
+            color: #087fdb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .feature strong {
+            display: block;
+            font-size: 13px;
+            color: #172033;
+            margin-bottom: 4px;
+        }
+
+        .feature small {
+            font-size: 11px;
+            color: #929baa;
+        }
+
+        /* BOTTOM BANNER */
+
+        .bottom-banner {
+            background: #e8f3fc;
+            border: 1px solid #d6eafb;
+            border-radius: 10px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .bottom-banner h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            color: #172033;
+            margin-bottom: 7px;
+        }
+
+        .bottom-banner p {
+            color: #68798c;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .bottom-btn {
+            flex-shrink: 0;
+            background: #172033;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.25s;
+        }
+
+        .bottom-btn:hover {
+            background: #087fdb;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 30px 10px 10px;
+            color: #9aa4b2;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1050px) {
+            .quick-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .top-nav {
+                gap: 17px;
+            }
+        }
+
+        @media(max-width: 750px) {
+            .topbar {
+                height: auto;
+                min-height: 70px;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .top-nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                overflow-x: auto;
+                padding: 10px 0 3px;
+            }
+
+            .top-nav a {
+                white-space: nowrap;
+                font-size: 11px;
+            }
+
+            .top-actions {
+                gap: 10px;
+            }
+
+            .profile-name,
+            .profile-role {
+                display: none;
+            }
+
+            .page-container {
+                padding: 23px 5%;
+            }
+
+            .hero {
+                min-height: 320px;
+                padding: 30px;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .feature-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .brand {
+                font-size: 21px;
+            }
+
+            .logout-btn {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 340px;
+                padding: 25px 21px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .hero p {
+                font-size: 12px;
+            }
+
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-card {
+                min-height: 190px;
+            }
+
+            .section-header h2 {
+                font-size: 18px;
+            }
+
+            .bottom-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 23px;
+            }
+
+            .bottom-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="{% url 'customer_dashboard' %}" class="brand">
+            AUTO<span>CARE.</span>
+        </a>
+
+        <nav class="top-nav">
+            <a href="{% url 'customer_dashboard' %}">HOME</a>
+            <a href="{% url 'vehicle_list' %}">MY VEHICLES</a>
+            <a href="{% url 'service_list' %}">SERVICES</a>
+            <a href="{% url 'my_bookings' %}">MY BOOKINGS</a>
+            <a href="{% url 'add_vehicle' %}">ADD VEHICLE</a>
+        </nav>
+
+        <div class="top-actions">
+
+            <div class="profile">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <div class="profile-name">{{ request.user.username }}</div>
+                    <div class="profile-role">Customer Account</div>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">LOGOUT</button>
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <div class="breadcrumb">
+            Home &nbsp; / &nbsp; <strong>Customer Dashboard</strong>
+        </div>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">WELCOME TO AUTOCARE</span>
+
+                <h1>
+                    YOUR VEHICLE.<br>
+                    <span>OUR PRIORITY.</span>
+                </h1>
+
+                <p>
+                    Hello, {{ request.user.username }}!
+                    Take control of your vehicle maintenance.
+                    Explore services, manage your vehicles and
+                    track your appointments in one place.
+                </p>
+
+                <a href="{% url 'service_list' %}" class="hero-btn">
+                    EXPLORE OUR SERVICES &nbsp; →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="section-header">
+
+            <div>
+                <h2>Your AutoCare Dashboard</h2>
+                <p>Everything you need to manage your vehicle.</p>
+            </div>
+
+        </div>
+
+
+        <section class="quick-grid">
+
+
+            <!-- MY VEHICLES -->
+
+            <a href="{% url 'vehicle_list' %}" class="quick-card blue">
+
+                <div class="quick-icon">🚘</div>
+
+                <h3>My Vehicles</h3>
+
+                <p>
+                    View and manage your registered cars and bikes.
+                    Keep your vehicle information updated.
+                </p>
+
+                <div class="quick-action">
+                    MANAGE VEHICLES <span>→</span>
+                </div>
+
+            </a>
+
+
+            <!-- ADD VEHICLE -->
+
+            <a href="{% url 'add_vehicle' %}" class="quick-card green">
+
+                <div class="quick-icon">＋</div>
+
+                <h3>Add New Vehicle</h3>
+
+                <p>
+                    Register another vehicle to your account
+                    and manage all your vehicles together.
+                </p>
+
+                <div class="quick-action">
+                    REGISTER VEHICLE <span>→</span>
+                </div>
+
+            </a>
+
+
+            <!-- SERVICES -->
+
+            <a href="{% url 'service_list' %}" class="quick-card orange">
+
+                <div class="quick-icon">🔧</div>
+
+                <h3>Book a Service</h3>
+
+                <p>
+                    Explore our maintenance services and
+                    schedule your next vehicle appointment.
+                </p>
+
+                <div class="quick-action">
+                    EXPLORE SERVICES <span>→</span>
+                </div>
+
+            </a>
+
+
+            <!-- BOOKINGS -->
+
+            <a href="{% url 'my_bookings' %}" class="quick-card purple">
+
+                <div class="quick-icon">📋</div>
+
+                <h3>My Bookings</h3>
+
+                <p>
+                    Check your appointment details and
+                    track the progress of your service requests.
+                </p>
+
+                <div class="quick-action">
+                    VIEW BOOKINGS <span>→</span>
+                </div>
+
+            </a>
+
+
+        </section>
+
+
+        <!-- SERVICE FEATURES -->
+
+        <div class="section-header">
+
+            <div>
+                <h2>Why Choose AutoCare?</h2>
+                <p>Reliable vehicle care, all in one place.</p>
+            </div>
+
+        </div>
+
+
+        <section class="feature-strip">
+
+            <div class="feature">
+
+                <div class="feature-icon">🛠️</div>
+
+                <div>
+                    <strong>Professional Service</strong>
+                    <small>Quality vehicle maintenance.</small>
+                </div>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">📅</div>
+
+                <div>
+                    <strong>Easy Appointments</strong>
+                    <small>Schedule services conveniently.</small>
+                </div>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">📍</div>
+
+                <div>
+                    <strong>Booking Tracking</strong>
+                    <small>Keep track of service progress.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM CALL TO ACTION -->
+
+        <section class="bottom-banner">
+
+            <div>
+                <h3>Is your vehicle ready for its next service?</h3>
+
+                <p>
+                    Explore our available services and book an appointment
+                    to keep your vehicle running smoothly.
+                </p>
+            </div>
+
+            <a href="{% url 'service_list' %}" class="bottom-btn">
+                BOOK A SERVICE &nbsp; →
+            </a>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            © 2026 AutoCare. All Rights Reserved.
+
+            <br>
+
+            Professional Vehicle Service Management System.
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

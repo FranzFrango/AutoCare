@@ -1,0 +1,157 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Payments - AutoCare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .main-content {
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .table th {
+            white-space: nowrap;
+        }
+
+        .badge-paid {
+            background: #d1f7df;
+            color: #137333;
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        .amount {
+            font-weight: bold;
+            color: #168b78;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>AutoCare</h2>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'orders' %}">All Orders</a>
+    <a href="{% url 'customers' %}">Customers</a>
+    <a href="{% url 'vehicles' %}">Vehicles</a>
+    <a href="{% url 'mechanics' %}">Mechanics</a>
+    <a href="{% url 'payments' %}">Payments</a>
+
+</div>
+
+<div class="main-content">
+
+    <div class="page-header">
+
+        <div>
+            <h2>Payment Management</h2>
+            <p class="text-muted">View completed service payments.</p>
+        </div>
+
+        
+
+    </div>
+
+    <div class="payment-card">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Service</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Payment Status</th>
+                        <th>Completed Date & Time</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>#{{ order.id }}</td>
+
+                        <td>{{ order.customer.username }}</td>
+
+                        <td>{{ order.service.service_name }}</td>
+
+                        <td class="amount">
+                            ₹{{ order.service.price }}
+                        </td>
+
+                        <td>
+                            {{ order.payment_method }}
+                        </td>
+
+                        <td>
+                            <span class="badge-paid">
+                                {{ order.payment_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if order.completed_at %}
+                                {{ order.completed_at|date:"d M Y, h:i A" }}
+                            {% else %}
+                                Not recorded
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            No completed payments found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
